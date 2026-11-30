@@ -4,7 +4,7 @@ import ssl
 from email.message import EmailMessage
 from email.policy import SMTP
 from email.utils import formatdate, make_msgid, formataddr
-from config import settings
+from app.config import settings
 
 
 def send_email(

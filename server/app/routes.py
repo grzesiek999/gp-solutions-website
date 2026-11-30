@@ -2,9 +2,9 @@ import logging
 
 from fastapi import APIRouter, HTTPException
 
-from config import settings
-from schemas import ContactRequest
-from mail import send_email
+from app.config import settings
+from app.schemas import ContactRequest
+from app.mail import send_email
 
 
 router = APIRouter(prefix="/api")

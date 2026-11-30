@@ -1,27 +1,29 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-### IntelliJ IDEA ###
-.idea
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
 *.iws
 *.iml
 *.ipr
 
-### VS Code ###
-.vscode/
-
-#locals
-.env
-application-local.properties
-
-#macOS
+# macOS
 .DS_Store
 
-.venv/
-__pycache__/
-*.pyc
-.idea/
-.pytest_cache/
+# Logs
+*.log
+
+# Local Docker configuration
+compose.override.yaml
