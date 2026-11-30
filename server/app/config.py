@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     MAIL_TO: str
 
     TURNSTILE_SECRET_KEY: str
+    TURNSTILE_TEST_MODE: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",

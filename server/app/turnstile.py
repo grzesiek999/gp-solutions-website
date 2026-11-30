@@ -44,6 +44,9 @@ def verify_turnstile(token: str) -> bool:
             )
             return False
 
+        if settings.TURNSTILE_TEST_MODE:
+            return True
+
         if result.get("hostname") not in ALLOWED_HOSTNAMES:
             logger.warning("Invalid Turnstile hostname")
             return False
