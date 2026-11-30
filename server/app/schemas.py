@@ -7,3 +7,8 @@ class ContactRequest(BaseModel):
     phone: str = Field(default="", max_length=30)
     email: EmailStr
     message: str = Field(min_length=1, max_length=5000)
+
+    turnstile_token: str = Field(
+        min_length=1,
+        max_length=2048
+    )

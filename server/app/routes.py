@@ -5,15 +5,21 @@ from fastapi import APIRouter, HTTPException
 from app.config import settings
 from app.schemas import ContactRequest
 from app.mail import send_email
+from app.turnstile import verify_turnstile
 
 
 router = APIRouter(prefix="/api")
-
 logger = logging.getLogger(__name__)
 
 
 @router.post("/contact")
 def contact(request: ContactRequest):
+
+    if not verify_turnstile(request.turnstile_token):
+        raise HTTPException(
+            status_code=403,
+            detail="Nie udało się zweryfikować formularza."
+        )
 
     body = (
         f"Imię i nazwisko: {request.full_name}\n"

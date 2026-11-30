@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str
     MAIL_TO: str
 
+    TURNSTILE_SECRET_KEY: str
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8"
